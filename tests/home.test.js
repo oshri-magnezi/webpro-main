@@ -8,7 +8,16 @@ describe("Home Page", () => {
   let page;
 
   beforeAll(async () => {
-    browser = await puppeteer.launch({ headless: false });
+    browser = await puppeteer.launch({
+    headless: "new",
+    args: [
+        "--no-sandbox",
+        "--disable-setuid-sandbox",
+        "--disable-dev-shm-usage",
+        "--disable-gpu",
+        "--single-process"
+    ]
+    });    
     page = await browser.newPage();
     await page.goto("http://localhost:4000/src/home-page/home-page.html");
   });
